@@ -368,35 +368,35 @@ const styles = StyleSheet.create({
 
   // Role Cards
   rolesContainer: {
-    gap: Spacing.lg,
+    gap: Spacing.xl,
   },
   roleCard: {
     backgroundColor: Colors.surface,
     borderRadius: BorderRadius.lg,
-    padding: Spacing.xl,
+    padding: Spacing.xxl,
     flexDirection: 'row',
     alignItems: 'center',
     ...Shadows.medium,
   },
   roleIconContainer: {
-    width: 56,
-    height: 56,
+    width: 70,
+    height: 70,
     borderRadius: BorderRadius.md,
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: Spacing.lg,
+    marginRight: Spacing.xl,
   },
   roleTitle: {
     flex: 1,
-    fontSize: Typography.fontSize.h3,
+    fontSize: Typography.fontSize.h2,
     fontWeight: Typography.fontWeight.semibold,
     color: Colors.textPrimary,
   },
   roleDesc: {
     position: 'absolute',
-    left: 88,
-    bottom: Spacing.lg,
-    fontSize: Typography.fontSize.caption,
+    left: 110,
+    bottom: Spacing.xl,
+    fontSize: Typography.fontSize.body,
     color: Colors.textSecondary,
   },
   roleArrow: {

@@ -179,3 +179,24 @@ export interface Settings {
   default_monthly_fee: number;
   annual_reminder_days: number;
 }
+
+export enum LessonSlotStatus {
+  AVAILABLE = 'disponibile',
+  BOOKED = 'prenotato',
+  COMPLETED = 'completato',
+  CANCELLED = 'cancellato'
+}
+
+export interface LessonSlot {
+  id: string;
+  insegnante_id: string;
+  allievo_id?: string;
+  strumento: string;
+  data: string;
+  durata: number;
+  stato: LessonSlotStatus | string;
+  note?: string;
+  data_creazione: string;
+  insegnante?: { nome: string; cognome: string };
+  allievo?: { nome: string; cognome: string };
+}

@@ -260,6 +260,51 @@ export const statsApi = {
   },
 };
 
+// Lesson Slots (using /lezioni endpoint)
+export const lessonSlotsApi = {
+  getAll: async (filters?: {
+    insegnante_id?: string;
+    allievo_id?: string;
+    from_date?: string;
+    to_date?: string;
+  }) => {
+    const params = new URLSearchParams();
+    if (filters) {
+      Object.entries(filters).forEach(([key, value]) => {
+        if (value) params.append(key, value);
+      });
+    }
+    const response = await api.get(`/lezioni?${params}`);
+    return response.data;
+  },
+  create: async (data: {
+    insegnante_id: string;
+    strumento: string;
+    data: string;
+    ora: string;
+    durata: number;
+    note?: string;
+  }) => {
+    const response = await api.post('/lezioni', data);
+    return response.data;
+  },
+  book: async (lessonId: string, studentId?: string) => {
+    const response = await api.post(`/lezioni/${lessonId}/prenota`, { allievo_id: studentId });
+    return response.data;
+  },
+  cancelBooking: async (lessonId: string) => {
+    const response = await api.post(`/lezioni/${lessonId}/annulla`);
+    return response.data;
+  },
+  update: async (lessonId: string, data: any) => {
+    const response = await api.put(`/lezioni/${lessonId}`, data);
+    return response.data;
+  },
+  delete: async (lessonId: string) => {
+    await api.delete(`/lezioni/${lessonId}`);
+  },
+};
+
 // Seed
 export const seedApi = {
   seed: async () => {
